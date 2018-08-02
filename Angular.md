@@ -1,4 +1,4 @@
-<!-- MarkdownTOC levels="1, 2" autolink="true" -->
+<!-- MarkdownTOC levels="1, 2" autolink="true" 
 
 - [Terminal Commands](#terminal-commands)
   - [Start](#start)
@@ -85,7 +85,6 @@
 - [External Links](#external-links)
 
 <!-- /MarkdownTOC -->
-
 
 # Terminal Commands
 ## Start
