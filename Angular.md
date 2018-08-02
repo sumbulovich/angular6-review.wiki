@@ -77,6 +77,11 @@
   - [Deprecations and Removals](#deprecations-and-removals)
   - [New approaches](#new-approaches)
   - [Angular Elements](#angular-elements)
+- [Typescript 6](#typescript-6)
+  - [Types](#types)
+  - [Classes](#classes)
+  - [Interface](#interface)
+  - [Modules](#modules)
 - [External Links](#external-links)
 
 <!-- /MarkdownTOC -->
@@ -166,8 +171,9 @@ It will overwrite the following comands `npm run [script]`.
 ```
 
 ### Generates
-To generate in specific folder:
-`ng generate [element] ./folder-name/element-name`
+To generate in specific folder: `ng generate [element] ./folder-name/element-name`.
+`--flat` puts the file in src/app instead of its own folder.
+`--module app` tells the CLI to register it in the imports array of the AppModule.
 
 * **Generate Component**
 `ng generate component component-name`
@@ -2270,6 +2276,80 @@ export class AppComponent {
   </app-alert>
 </app-root>
 ```
+
+# Typescript 6
+## Types
+```typeScript
+let myString: string;
+myString = 'This is a string';
+
+let anotherString = 'This is a string without explicit typing';
+
+let yetAnotherString; // By default type 'any'
+yetAnotherString = 'This is a string without explicit typing';
+yetAnotherString = 5;
+
+// Other basics types
+let aString: string;
+let aNumber: number;
+let aBoolean: boolean;
+let anArray: Array<string>; // It's a Generics type: types which can hold several types.
+let anything: any;
+```
+
+## Classes
+```typeScript
+class Car {
+  engineName: string;
+  gears: number;
+  private speed: number; // Private: olny accesible from inside the class
+
+  constructor(speed: number) {
+      this.speed = speed || 0;
+  }
+  accelerate(): void { this.speed++; }
+  throttle():void { this.speed--; }
+  getSpeed():void { console.log(this.speed); }
+  static numberOfWheels(): number { return 4; } // Static: callable without intanticiate it in a new object.
+}
+let car = new Car(5);
+car.accelerate();
+car.getSpeed();
+console.log(Car.numberOfWheels()); // Using the Car class becouse it's a static function
+```
+
+## Interface
+Whatever implements an interface, needs to implement all the properties defined.
+Iterfaces allows create secure object implementation, without create a class.
+Interfaces can also contain functions.
+```typeScript
+interface User {
+    username: string;
+    password: string;
+    confirmPassword?: string; // Optional property => Does not have to be implemented
+}
+let user: User;
+user = {username: 'max', password: 'supersecret'};
+
+interface CanDrive {
+    accelerate(speed:number): void;
+}
+let car: CanDrive = {
+    accelerate: function (speed:number) {
+        // ...
+    }
+};
+```
+
+## Modules
+TypeScript is modular, we can divide our code up over several files
+In Angular 2 we then use  "import {} from ''" to access the code in these files
+We export a class, interface, variable, ... by adding 'export' keyword in front of it
+```typeScript
+export class ExportedClass { ... }
+```
+
+
 
 # External Links
 * ECMAScript 6 (ES6): [https://carlosazaustre.es/ecmascript-6-el-nuevo-estandar-de-javascript/](https://carlosazaustre.es/ecmascript-6-el-nuevo-estandar-de-javascript/)
