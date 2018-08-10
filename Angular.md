@@ -172,7 +172,9 @@ It will overwrite the following comands `npm run [script]`.
 ### Generates
 To generate in specific folder: `ng generate [element] ./folder-name/element-name`.
 `--flat` puts the file in src/app instead of its own folder.
-`--module app` tells the CLI to register it in the imports array of the AppModule.
+`--module=app` tells the CLI to register it in the imports array of the AppModule.
+`--inline-style=true``--inline-template=true` when it's generating a component, doesn't creates the _.css_ and _.html_ files and configure the _.ts_ as inline configuration.
+`--spec=false` doen't create a _.spec_ file when it's generating something.
 
 * **Generate Component**
 `ng generate component component-name`
