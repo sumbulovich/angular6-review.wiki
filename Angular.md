@@ -1446,7 +1446,7 @@ onAddHobby() {
 > app.component.html
 ```html
 <button type="button" class="btn btn-default" (click)="onAddHobby()">Add Hobby</button>
-<div class="form-group" *ngFor="let hobbyContol of this.hobbies.controls; let i = index">
+<div class="form-group" *ngFor="let hobbyContol of hobbies.controls; let i = index">
   <input type="text" class="form-control" [formControlName]="i">
 </div>
 ```
