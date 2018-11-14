@@ -1228,7 +1228,7 @@ ngOnDestroy() {
 }
 ```
 
-* **_Example 3_**
+* **_Example 4_**
 > error.service.ts
 ```typeScript
 export class ErrorService {
