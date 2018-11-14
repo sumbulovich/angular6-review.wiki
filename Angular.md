@@ -1228,6 +1228,47 @@ ngOnDestroy() {
 }
 ```
 
+* **_Example 3_**
+> error.service.ts
+```typeScript
+export class ErrorService {
+    private onErrorChanges: ReplaySubject<number> = new ReplaySubject( 1 );
+
+    getErrorChangeObservable(): Observable<number> {
+        return this.onErrorChanges.asObservable();
+    }
+
+    updateError( errorType: number ): void {
+        this.onErrorChanges.next( errorType );
+    }
+}
+```
+
+> layer.service.ts
+```typeScript
+@Injectable()
+export class LayerService {
+	constructor( private errorService: ErrorService ) { }
+
+	notFound() {
+		this.errorService.updateError( 404 );
+	}
+}
+```
+
+> home.component.ts
+```typeScript
+export class HomeComponent implements OnInit {
+	errorType: number;
+	constructor( private errorService: ErrorService ) { }
+
+	ngOnInit(): void {
+	    this.errorService.getErrorChangeObservable().subscribe( ( errorType: number ) => {
+	        this.errorType = errorType;
+	    } );
+	}
+}
+```
 
 
 # Forms      
