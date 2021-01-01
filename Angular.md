@@ -93,6 +93,7 @@
 
 ### 2. Install dependencies
 `npm install`
+Use `--save-dev`option for development only dependency.
 
 ### 3. Run a project
 `npm start`
@@ -151,7 +152,7 @@ It is a tool that makes it easy to create an Angular application.
 `npm install -g angular-cli`
 
 ### New project
-`ng new project-title`
+`ng new <project-title>`
 
 Add `--style=scss` to set **SCSS** Preprocessor integration.
 Add `--routing true` to create a project with routin on app component: **app-rouring.module.ts**.
@@ -177,33 +178,38 @@ To generate in specific folder: `ng generate [element] ./folder-name/element-nam
 `--spec=false` doen't create a _.spec_ file when it's generating something.
 
 * **Generate Component**
-`ng generate component component-name`
+`ng generate component <component-name>`
 
 * **Generate Service**
-`ng generate service service-name`
+`ng generate service <service-name>`
 
 * **Generate Class**
-`ng generate class class-name`
+`ng generate class <class-name>`
 
 * **Generate Directive**
-`ng generate directive directive-name`
+`ng generate directive <directive-name>`
 
 * **Generate Module**
-`ng generate module module-name`
+`ng generate module <module-name>`
 Add `--routing` to generate a module with routing. More info: [Link1](http://academia-binaria.com/enrutado-con-angular2-el-nuevo-spa/), [Link2](https://coursetro.com/posts/code/19/Angular-2-Router-&-Navigation-Tutorial)
 
 * **Generate Guard**
-`ng generate guard guard-name`
+`ng generate guard <guard-name>`
 
 * **Generate Pipe**
-`ng generate pipe pipe-name`
+`ng generate pipe <pipe-name>`
 
-### Deploy
+### Build
 `ng build`
 
 Angular offers two ways to compile your application:
 1. **Just-in-Time (JIT)**, which compiles your app in the browser at runtime. JIT compilation is the default when you run the build-only or the build-and-serve-locally CLI commands: `ng build` and `ng serve`.
 2. **Ahead-of-Time (AOT)**, which compiles your app at build time. For AOT compilation, append the `--aot` flags to the commands: `ng build --aot` and `ng serve -aot`. The `--prod` meta-flag compiles with AOT by default: `ng build --prod`.
+
+### Add
+`ng add <npm-package>`
+
+Install the npm package and configures the project. Use `ng add @angular/material` to install and set up Angular Material package in your projects.
 
 
 ## Firebase
@@ -337,7 +343,7 @@ import { FooterComponent } from './footer/footer.component';
 ```html
 <p>{{ data }} {{ getData() }}</p>
 <img [src]="imageUrl" src="{{ imageUrl }}" bind-src="imageUrl">
-<input [value]="myMethod()">
+<input [value]="var?.property"> // It sets property value if "var" exist
 <button (event)="myMethod()">
 <input [(ngModel)]="twoWayBinding"> <p>{{ twoWayBinding }}</p>
 ``` 
@@ -376,6 +382,7 @@ class="className {{ var }}"
 [class.extraclass]="array.length > 1"
 [ngClass]="array.length > 1 ? 'ifClassName' : 'elseClassName'"
 [ngClass]="{ 'className': array.length > 1 }"
+ngClass.xs="className"
 ></div>
 ```
 ```html
@@ -525,12 +532,17 @@ It gets the content data, inside a component call, in the child componets.
 
 # Local references
 Local references makes a reference to its element (only accessible in the template, no typeScrip file).
+> app.component.html
 ```html
 <input #referenceName>
 <p>{{ referenceName }}</p>
 <button (click)="functionName(referenceName: HTMLInputElement)">
 ```
-
+> app.component.html
+```html
+<button (click)="filePicker.click()">Click</button>
+<input type="file" #filePicker>
+```
 
 ## @ViewChild
 Makes accessible a local reference or children components to typeScrip code
@@ -538,6 +550,7 @@ Makes accessible a local reference or children components to typeScrip code
 ```typeScript
 @ViewChild( 'localRef' ) varName: ElementRef; 
 @ViewChild( ChildComponent ) childComponent: ChildComponent;
+@ViewChild( DirectiveName ) directiveName: DirectiveName
 viewChild: string;
 ngAfterViewInit() {
   this.viewChild = this.varName.nativeElement.innerText;
@@ -549,6 +562,7 @@ Makes accessible a local reference or children components, in multiple elements,
 ```typeScript
 @ViewChildren( 'localRef' ) arrayName: QueryList<ElementRef>; 
 @ViewChildren( ChildComponent ) childArray: QueryList<ChildComponent>;
+@ViewChildren( DirectiveName ) directiveArray: QueryList<DirectiveName>
 ngAfterViewInit() {
   this.arrayName.forEach( item => console.log( item.nativeElement.value ) );
 }
@@ -835,6 +849,8 @@ export class ServiceName {
 }
 ```
 
+Since Angular6.0, the preferred way to create a singleton service is using `@Injectable({ providedIn: 'root' }) on the service intead using providers on components or modules. This tells Angular to provide the service in the application root and makes the services tree-shakable.
+
 
 ## Using Services for Components Comunication
 Using **Event Emitters** for comunication between emiter and listener component. 
@@ -887,19 +903,27 @@ const appRoutes: Routes = [
 ## Routing links
 
 ### By Html
+Use `state` object to pass data between rutes
 > app.component.html
 ```html
-<a routerLink="/users">Users</a>
+<a routerLink="/users" [state]="{customData: data}">Users</a>
 ```
 ### By Function
 > app.component.ts
 ```typeScript
 constructor(private router: Router) { }
 onLoadUsers() {
-  this.router.navigate(['/users']);
+  this.router.navigate(['/users'], { state: { customData: data } });
 }
 ```
-
+#### Reading the State
+> child.component.ts
+```typeScript
+constructor( private router: Router ) {
+  const navigationState = this.router.getCurrentNavigation().extras.state;
+  this.data = navigationState ? navigationState.customData : '';
+}
+```
 
 ## Routing links from relative path
 > users.component.ts
@@ -912,6 +936,13 @@ onLoadUser() {
 
 
 ## Styling actived routerLinks
+> app.component.html
+```typeScript
+<li #rla="routerLinkActive" [disabled]="rla.isActive"><a routerLink="/">Home</a></li>
+<li routerAactiveLinkActive="active"><a routerLink="/users">Users</a></li>
+```
+
+To set an attribute unstead a class
 > app.component.html
 ```typeScript
 <li routerAactiveLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><a routerLink="/">Home</a></li>
@@ -1089,6 +1120,60 @@ export class EditServerComponent implements CanDeactivateComponent {
 ```
 
 
+## Interceptors
+Intercepts and handles an HttpRequest or HttpResponse. They make that every HTTP request have a middleware attach.
+
+> auth.interceptor.ts
+```typeScript
+@Injectable()
+class AuthInterceptor implements HttpInterceptor {
+
+  constructor( private authService: AuthService ) { }
+
+  intercept( request: HttpRequest<unknown>, next: HttpHandler ): Observable<HttpEvent<unknown>> {
+    const authToken: string = this.authService.getToken();
+    const authRequest: HttpRequest<unknown> = request.clone( {
+      headers: request.headers.set( 'Authorization', 'Bearer ' + authToken ) // 'Bearer ' + authToken it's just a convention
+      // Same header as req.headers.authorization of check-auth (case unsensitive)
+      // .set methods adds a new header or override it if already exist
+    } );
+    return next.handle( authRequest );
+  }
+}
+
+export const AuthInterceptorProvider = {
+  provide: HTTP_INTERCEPTORS,
+  useClass: AuthInterceptor,
+  multi: true
+}; // multi as true adds a new Interceptor instead to override the existing ones
+```
+> error.interceptor.ts
+```typeScript
+@Injectable()
+class ErrorInterceptor implements HttpInterceptor {
+
+  constructor( private snackBarService: SnackBarService ) { }
+
+  intercept( request: HttpRequest<unknown>, next: HttpHandler ): Observable<HttpEvent<unknown>> {
+    return next.handle( request ).pipe(
+      catchError( ( error: HttpErrorResponse ) => {
+        this.snackBarService.open( error.error.message, null, {
+          duration: 3000,
+          panelClass: [ 'alert', 'alert-danger', 'shadow-sm' ]
+        } );
+        return throwError( error );
+      } ) // .catchError operator is provided by Rxjs to handle errors
+    );
+  }
+}
+
+export const ErrorInterceptorProvider = {
+  provide: HTTP_INTERCEPTORS,
+  useClass: ErrorInterceptor,
+  multi: true
+}; // multi as true adds a new Interceptor instead to override the existing ones
+```
+
 ## Passing data to a Route
 ### Static data
 > app-routing.module.ts
@@ -1142,7 +1227,8 @@ imports: [RouterModule.forRoot(appRoutes, {useHash: true})],
 # Observables
 
 ## Subjects
-To component comunication as **Event Emitters**.
+To untelated components comunication, we use Observables throw services intead Event Emitters.
+We need to unsubscribre suscriptions to avoid memory leak. Observables connected to features build into Angular, like httpClient, don't need to store and unsubscribe subscriptions. 
 ### _Examples_
 * **_Example 1_**
 > shopping-list.service.ts
@@ -1273,7 +1359,7 @@ export class HomeComponent implements OnInit {
 
 # Forms      
 ## Template-Driving Forms 
-Angular infers the form from the DOM (ngForms). 
+Angular infers the form from the DOM (ngForms). FormModule must be imported on the component's module.
 
 ### _Examples_
 * **_Example 1_**
@@ -1384,14 +1470,14 @@ answer = '';
 genders = ['male', 'female'];
 ```
 
-### Using form data and reset form
+### Reset form
 > app.component.ts
 ```typeScript
 user = { ... }
-onSubmit() {
+onSubmit(signupForm: NgForm) {
   this.user.username = this.signupForm.value.userData.username;
   ...
-  this.signupForm.reset();
+  this.signupForm.resetForm(); // resets the form and its submitted status
 }
 ```
 
@@ -1556,6 +1642,10 @@ ngOnInit () {
   this.signupForm.statusChanges.subscribe(
     (status) => console.log(status)
   );
+}
+
+updateImage() {
+  this.signupForm.get('name').updateValueAndValidity(); // force update and validate
 }
 ```
 
@@ -2337,9 +2427,12 @@ yetAnotherString = 5;
 let aString: string;
 let aNumber: number;
 let aBoolean: boolean;
-let anArray: Array<string>; // It's a Generics type: types which can hold several types.
-let anything: any;
+let anArray: Array<any>; // It's a Generics type: types which can hold several types.
+let anything: any; // It's a Generics type: types which can hold several types.
 ```
+
+Arrays and Objects are reference values and not primitive values. That means when we return them, we are returning a reference. If we update them, we are updating the original element. To avoid that, we can do a copy using `[ …array ]` or `array.slice()` for Arrays and `{...object}` or `Object.assign( {}, object )` for Objects.
+
 
 ## Classes
 ```typeScript
