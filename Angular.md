@@ -522,12 +522,14 @@ It gets the content data, inside a component call, in the child componets.
 <app-child> 
   <p>Cotent to project from parent</p>
   <span ngProjectAs="icon">❤</span>
+  <input type="text" />
 </app-child>
 ```
 > child.component.html
 ```html
 <ng-content>Default value</ng-content> <!--<p>Cotent to project from parent</p>-->
 <ng-content select="icon"></ng-content> <!--<span>❤</span>-->
+<ng-content select="input"></ng-content> <!--<input type="text" /> -->
 ```
 
 
