@@ -521,11 +521,13 @@ It gets the content data, inside a component call, in the child componets.
 ```html
 <app-child> 
   <p>Cotent to project from parent</p>
+  <span ngProjectAs="icon">❤</span>
 </app-child>
 ```
 > child.component.html
 ```html
 <ng-content></ng-content> <!--<p>Cotent to project from parent</p>-->
+<ng-content select="icon"></ng-content> <!--<span>❤</span>-->
 ```
 
 
